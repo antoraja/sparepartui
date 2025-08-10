@@ -1,0 +1,33 @@
+{
+  "generationParameters": {
+    "generationDate": "Thu Aug 07 2025 06:32:17 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "https://ff849c2ctrial-dev-parcel-tracking-srv.cfapps.us10-001.hana.ondemand.com/odata/v2/parcel-tracking",
+    "appName": "sparepartreturnsapp",
+    "appTitle": "Spare Part Returns",
+    "appDescription": "Spare part returns application.",
+    "appNamespace": "come.roche.rgs.v.sparepartreturns.aspire",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.138.1",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.18.4",
+    "template": "List Report Page V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "SparePartHeader"
+      },
+      {
+        "type": "Navigation Entity",
+        "value": "None"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

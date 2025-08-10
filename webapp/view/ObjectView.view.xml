@@ -1,0 +1,127 @@
+<mvc:View controllerName="come.roche.rgs.v.sparepartreturns.aspire.zsparepartreturnsapp.controller.ObjectView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+	xmlns:core="sap.ui.core"
+    xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:l="sap.ui.layout">
+    <Page
+        id="detailPage">
+		<content>
+        <VBox fitContainer="true">
+<ObjectHeader
+		id="oh1"
+		responsive="true"
+		fullScreenOptimized="true"
+		binding="{appModel>/objectPartData/0}"
+		intro="AWB: "
+		title="Return Number: {appModel>RecordNumber}"
+		backgroundDesign="Translucent"
+		class="sapUiResponsivePadding--header">
+		<ObjectAttribute
+			title="Return Number"
+			text="{ProductId}"/>
+		<ObjectAttribute
+			title="Proforma"
+			text="{ProductId}"/>
+		<ObjectAttribute
+			title="POD"
+			text="{ProductId}"/>
+		<ObjectAttribute
+			title="Country"
+			text="{ProductId}"/>
+		<ObjectAttribute
+			title="MRN"
+			text="{ProductId}"/>
+		<ObjectAttribute
+			title="GR Date"
+			text="{ProductId}"/>
+		<ObjectAttribute
+			title="Created By"
+			text="{appModel>createdBy}"/>
+		<statuses>
+            <ObjectStatus
+                title="Approval"
+                text="{appModel>HeaderStatus}"
+                state="{path: 'appModel>HeaderStatus', formatter: '.formatter.headerStatusState'}"/>
+        </statuses>
+		<markers>
+			<!-- <ObjectMarker type="Flagged"/>
+			<ObjectMarker type="Favorite"/> -->
+		</markers>
+		<headerContainer>
+			
+		</headerContainer>
+	</ObjectHeader>
+
+	<Table
+					id="sparepartitemstable"
+					inset="false"
+					itemPress=".onRowPress"
+					items="{
+						path: 'appModel>/spareItemsData'
+					}"
+					mode="MultiSelect"
+					class="sapUiMediumMarginTop"
+
+				>
+					<columns>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Pos"/>
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Material"/>
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Info"/>
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Qty"/>
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Return Type"/>
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Reference"/>
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Rejection Reason"/>
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Coc/ Decon Mising"/>
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Comment"/>
+						</Column>
+					</columns>
+
+					<items>
+						<ColumnListItem type="Active" vAlign="Middle">
+							<cells>
+								<!-- <ObjectIdentifier title="{Name}" text="{ProductId}" /> -->
+								<Text text="" />
+								<Text text="" />
+								<Text text="" />
+								<Text text="{appModel>Qty}" />
+								<Text text="" />
+								<Text text="{appModel>Reference}" />
+								<Input value="{appModel>ReturnReason}" />
+								<CheckBox text="" />
+								<Input value="{appModel>comment}" />
+								
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+				</VBox>
+    </content>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer/>
+                <Button text="Approve" type="Accept" press=".onApprove"/>
+                <Button text="Reject" type="Reject" press=".onReject"/>
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>
